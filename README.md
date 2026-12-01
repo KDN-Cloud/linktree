@@ -6,7 +6,7 @@ A self-hosted Linktree alternative built on plain HTML and CSS, deployed free vi
 
 Forked from [johnggli/linktree](https://github.com/johnggli/linktree).
 
-![screenshot](screenshot.png)
+![Live Linktree desktop layout with two-column link groups, a starfield, and a dark data-center backdrop](screenshot.png)
 
 ---
 
