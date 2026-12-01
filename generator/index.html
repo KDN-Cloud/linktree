@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Build, save, and export a personal links page.">
   <title>Linktree Generator — KDN-Cloud</title>
 
   <!-- Icon fonts -->
@@ -10,39 +12,43 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <!-- Generator styles -->
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body data-theme="dark">
+  <h1 class="sr-only">Linktree Generator</h1>
 
   <!-- ── TOPBAR ── -->
   <div class="topbar">
-    <a class="topbar-brand" href="https://github.com/KDN-Cloud/linktree" target="_blank">
+    <a class="topbar-brand" href="https://github.com/KDN-Cloud/linktree" target="_blank" rel="noopener noreferrer">
       <i class="fa-brands fa-github" style="font-size:16px;opacity:.8"></i>
       KDN-Cloud<span class="sep">/</span>linktree
       <span class="topbar-badge">generator</span>
     </a>
     <div class="topbar-right">
-      <button class="btn-export" onclick="exportPage()" title="Export a complete index.html built from all your inputs and saved links">
+      <button class="btn-export" id="export-page" type="button" title="Download a page with your profile and saved links">
         <i class="fa-solid fa-download"></i> Export index.html
       </button>
       <div class="theme-switcher">
         <span class="theme-label">Theme</span>
-        <button class="theme-btn"        data-t="light"  onclick="setTheme('light')"  title="Light"></button>
-        <button class="theme-btn active" data-t="dark"   onclick="setTheme('dark')"   title="GitHub Dark"></button>
-        <button class="theme-btn"        data-t="navy"   onclick="setTheme('navy')"   title="Navy"></button>
-        <button class="theme-btn"        data-t="purple" onclick="setTheme('purple')" title="Purple"></button>
+        <button class="theme-btn"        data-t="light"  type="button" aria-label="Light" title="Light"></button>
+        <button class="theme-btn active" data-t="dark"   type="button" aria-label="GitHub Dark" title="GitHub Dark"></button>
+        <button class="theme-btn"        data-t="navy"   type="button" aria-label="Navy" title="Navy"></button>
+        <button class="theme-btn"        data-t="purple" type="button" aria-label="Purple" title="Purple"></button>
       </div>
     </div>
   </div>
+
+  <p class="wrap workspace-status" id="workspace-status" role="status"></p>
+  <noscript><p class="wrap workspace-status">Enable JavaScript to use the generator.</p></noscript>
 
   <!-- ── PAGE TAB NAV ── -->
   <div class="page-nav">
     <div class="wrap">
       <div class="page-tabs">
-        <button class="page-tab active" id="page-tab-seo" onclick="setPage('seo')">
+        <button class="page-tab active" id="page-tab-seo" type="button" data-page="seo" aria-controls="page-seo">
           <i class="fa-solid fa-magnifying-glass"></i> Page Setup &amp; SEO
         </button>
-        <button class="page-tab" id="page-tab-links" onclick="setPage('links')">
+        <button class="page-tab" id="page-tab-links" type="button" data-page="links" aria-controls="page-links">
           <i class="fa-solid fa-link"></i> Link Generator
         </button>
       </div>
@@ -52,6 +58,7 @@
   <!-- ══════════════════════════════════════════
        PAGE: SEO / PAGE SETUP
   ══════════════════════════════════════════ -->
+  <main>
   <div id="page-seo" class="page-section">
     <div class="wrap">
       <div class="seo-grid">
@@ -67,23 +74,23 @@
 
               <div class="field">
                 <label for="seo-name">Full name</label>
-                <input type="text" id="seo-name" placeholder="Anthony Klein">
+                <input type="text" id="seo-name" placeholder="Alex Example">
               </div>
 
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
                 <div class="field">
                   <label for="seo-first-name">First name</label>
-                  <input type="text" id="seo-first-name" placeholder="Anthony">
+                  <input type="text" id="seo-first-name" placeholder="Alex">
                 </div>
                 <div class="field">
                   <label for="seo-last-name">Last name</label>
-                  <input type="text" id="seo-last-name" placeholder="Klein">
+                  <input type="text" id="seo-last-name" placeholder="Example">
                 </div>
               </div>
 
               <div class="field">
                 <label for="seo-username">Username / handle <span class="opt">for og:profile</span></label>
-                <input type="text" id="seo-username" placeholder="variablenix">
+                <input type="text" id="seo-username" placeholder="alex">
               </div>
 
               <div class="field">
@@ -98,18 +105,23 @@
 
               <div class="field">
                 <label for="seo-website">Personal website URL</label>
-                <input type="text" id="seo-website" placeholder="https://aklein.pro/">
+                <input type="text" id="seo-website" placeholder="https://example.com/">
+              </div>
+
+              <div class="field">
+                <label for="seo-intro">Short intro <span class="opt">optional</span></label>
+                <input type="text" id="seo-intro" placeholder="Infrastructure · Consulting · Music">
               </div>
 
               <div class="field">
                 <label for="seo-quote">Quote / tagline <span class="opt">optional</span></label>
-                <input type="text" id="seo-quote" placeholder="All dreams are within reach...">
+                <input type="text" id="seo-quote" placeholder="A short quote you want to share">
                 <div class="hint">Displayed below your name on the page as <code>&lt;p class="quote"&gt;</code>. Leave blank to omit.</div>
               </div>
 
               <div class="field">
                 <label for="seo-hashtag">Footer hashtag <span class="opt">optional</span></label>
-                <input type="text" id="seo-hashtag" placeholder="#Love❤#BeHappy">
+                <input type="text" id="seo-hashtag" placeholder="#StayCurious">
                 <div class="hint">Displayed at the bottom of your page as <code>&lt;div id="hashtag"&gt;</code>. Leave blank to omit.</div>
               </div>
 
@@ -124,11 +136,11 @@
             <div class="panel-body">
               <div class="field">
                 <label for="seo-org-name">Organization name</label>
-                <input type="text" id="seo-org-name" placeholder="Klein Technology Consulting LLC">
+                <input type="text" id="seo-org-name" placeholder="Example Studio">
               </div>
               <div class="field">
                 <label for="seo-org-url">Organization URL</label>
-                <input type="text" id="seo-org-url" placeholder="https://aklein.pro/">
+                <input type="text" id="seo-org-url" placeholder="https://example.com/">
               </div>
             </div>
           </div>
@@ -142,15 +154,15 @@
               <div style="display:grid;grid-template-columns:1fr 1fr 80px;gap:8px">
                 <div class="field">
                   <label for="seo-city">City</label>
-                  <input type="text" id="seo-city" placeholder="Las Vegas">
+                  <input type="text" id="seo-city" placeholder="Your city">
                 </div>
                 <div class="field">
                   <label for="seo-region">State / Region</label>
-                  <input type="text" id="seo-region" placeholder="NV">
+                  <input type="text" id="seo-region" placeholder="Your region">
                 </div>
                 <div class="field">
                   <label for="seo-country">Country</label>
-                  <input type="text" id="seo-country" placeholder="US" value="US">
+                  <input type="text" id="seo-country" placeholder="US">
                 </div>
               </div>
             </div>
@@ -164,7 +176,7 @@
             <div class="panel-body">
               <div class="hint" style="margin-bottom:10px">All public profile URLs that represent you — GitHub, LinkedIn, personal site, etc.</div>
               <div class="sameas-list" id="sameas-list"></div>
-              <button class="sameas-add" onclick="addSameAs()">
+              <button class="sameas-add" id="add-sameas" type="button">
                 <i class="fa-solid fa-plus"></i> Add URL
               </button>
             </div>
@@ -185,7 +197,7 @@
                   <label for="seo-title">Page title</label>
                   <span class="char-count" id="seo-title-count">0 / 60</span>
                 </div>
-                <input type="text" id="seo-title" placeholder="Anthony Klein // Central Hub">
+                <input type="text" id="seo-title" placeholder="Alex Example // Links">
                 <div class="hint">Used for &lt;title&gt;, og:title, twitter:title. Keep under 60 chars.</div>
               </div>
 
@@ -194,7 +206,7 @@
                   <label for="seo-description">Meta description</label>
                   <span class="char-count" id="seo-description-count">0 / 160</span>
                 </div>
-                <input type="text" id="seo-description" placeholder="Infrastructure engineer, consultant, and DJ. All links in one place.">
+                <input type="text" id="seo-description" placeholder="Projects, music, and ways to get in touch.">
                 <div class="hint">Shown in search results. Aim for 120–155 chars.</div>
               </div>
 
@@ -221,7 +233,7 @@
 
               <div class="field">
                 <label for="seo-site-name">Site name <span class="opt">og:site_name</span></label>
-                <input type="text" id="seo-site-name" placeholder="Anthony Klein">
+                <input type="text" id="seo-site-name" placeholder="Alex Example">
               </div>
 
             </div>
@@ -235,21 +247,30 @@
             <div class="panel-body">
               <div class="field">
                 <label for="seo-image">Image URL</label>
-                <input type="text" id="seo-image" placeholder="https://avatars.githubusercontent.com/u/YOUR_ID">
-                <div class="hint">Used for favicon, apple-touch-icon, og:image, twitter:image. GitHub avatar URL works well.</div>
+                <input type="text" id="seo-image" placeholder="https://example.com/profile.jpg">
+                <div class="hint">Shown in the page header and used as the share image when no separate image is set.</div>
               </div>
-              <div style="display:grid;grid-template-columns:1fr 60px 60px;gap:8px;align-items:start">
+              <div class="field">
+                <label for="seo-image-alt">Profile image alt text</label>
+                <input type="text" id="seo-image-alt" placeholder="Describe the profile photo">
+              </div>
+              <div class="field">
+                <label for="seo-share-image">Social preview image URL <span class="opt">optional</span></label>
+                <input type="text" id="seo-share-image" placeholder="https://example.com/share-card.jpg">
+                <p class="hint">Use a public 1200 × 630 image for a wide preview.</p>
+              </div>
+              <div class="field">
+                <label for="seo-share-alt">Social image alt text <span class="opt">optional</span></label>
+                <input type="text" id="seo-share-alt" placeholder="Describe the share image">
+              </div>
+              <div class="form-row form-row-two">
                 <div class="field">
-                  <label for="seo-image-alt">Image alt text</label>
-                  <input type="text" id="seo-image-alt" placeholder="Your Name profile photo">
+                  <label for="seo-image-w">Share image width</label>
+                  <input type="text" inputmode="numeric" id="seo-image-w" placeholder="1200">
                 </div>
                 <div class="field">
-                  <label for="seo-image-w">Width</label>
-                  <input type="text" id="seo-image-w" placeholder="460" value="460">
-                </div>
-                <div class="field">
-                  <label for="seo-image-h">Height</label>
-                  <input type="text" id="seo-image-h" placeholder="460" value="460">
+                  <label for="seo-image-h">Share image height</label>
+                  <input type="text" inputmode="numeric" id="seo-image-h" placeholder="630">
                 </div>
               </div>
             </div>
@@ -260,26 +281,23 @@
             <div class="panel-head">
               <i class="fa-solid fa-code" style="font-size:11px;color:var(--text3)"></i>
               <span class="panel-title">Output</span>
-              <span class="panel-sub">paste into &lt;head&gt;</span>
             </div>
             <div class="panel-body">
               <div class="seo-tabs">
-                <div class="seo-tab active" onclick="setSeoTab('meta')"    id="seo-tab-meta"    title="Full meta tag block for the head section">Meta tags</div>
-                <div class="seo-tab"        onclick="setSeoTab('schema')"  id="seo-tab-schema"  title="JSON-LD schema script block for the head section">JSON-LD schema</div>
-                <div class="seo-tab"        onclick="setSeoTab('profile')" id="seo-tab-profile" title="Header block with profile image, username, and quote — paste into the body of index.html">Profile block</div>
+                <button type="button" class="seo-tab active" data-seo-tab="meta" id="seo-tab-meta"    title="Full meta tag block for the head section">Meta tags</button>
+                <button type="button" class="seo-tab" data-seo-tab="schema" id="seo-tab-schema"  title="JSON-LD schema script block for the head section">JSON-LD schema</button>
+                <button type="button" class="seo-tab" data-seo-tab="profile" id="seo-tab-profile" title="Header block with profile image, username, and quote — paste into the body of index.html">Profile block</button>
               </div>
               <div class="code-wrap">
                 <div class="code-block">
-                  <pre id="seo-output-pre" style="max-height:280px;overflow-y:auto"></pre>
+                  <pre id="seo-output-pre" tabindex="0" aria-label="SEO output"></pre>
                 </div>
               </div>
               <div class="btn-row">
-                <button class="btn btn-primary" onclick="copySeо()">
+                <button class="btn btn-primary" id="copy-seo" type="button">
                   <i class="fa-regular fa-copy"></i> Copy
                 </button>
-                <span class="copy-ok" id="seo-copy-ok">
-                  <i class="fa-solid fa-check"></i> Copied
-                </span>
+                <p class="feedback" id="seo-feedback" role="status"></p>
               </div>
             </div>
           </div>
@@ -293,7 +311,7 @@
   <!-- ══════════════════════════════════════════
        PAGE: LINK GENERATOR
   ══════════════════════════════════════════ -->
-  <div id="page-links" class="page-section" style="display:none">
+  <div id="page-links" class="page-section" hidden>
     <div class="wrap">
 
       <!-- ── STEP 1: Template ── -->
@@ -301,82 +319,57 @@
         <div class="panel-head">
           <i class="fa-solid fa-layer-group" style="font-size:11px;color:var(--text3)"></i>
           <span class="panel-title">Template</span>
-          <span class="panel-sub">step 1 of 3</span>
         </div>
         <div class="panel-body">
           <div class="tpl-grid">
 
-            <div class="tpl active" onclick="setTpl('ak')" id="tpl-ak">
-              <div class="tpl-prev">
-                <div class="pk"><i class="fa-brands fa-github"></i><span class="lbl">GITHUB</span><span class="dv">//</span><span class="sf">CODE</span></div>
-                <div class="pk"><i class="fa-solid fa-terminal"></i><span class="lbl">SYS_LOG</span></div>
-              </div>
-              <div class="tpl-name">AK / Terminal</div>
-              <div class="tpl-desc">Dark mono, FA icons, optional // suffix</div>
-            </div>
+            <button type="button" class="tpl active" data-template="ak">
+              <span class="tpl-prev" aria-hidden="true"></span>
+              <span class="tpl-name">AK / Terminal</span>
+              <span class="tpl-desc">Dark mono, FA icons, optional // suffix</span>
+            </button>
 
-            <div class="tpl" onclick="setTpl('minimal')" id="tpl-minimal">
-              <div class="tpl-prev">
-                <div class="pm"><span class="arr">→</span> GitHub</div>
-                <div class="pm"><span class="arr">→</span> LinkedIn</div>
-              </div>
-              <div class="tpl-name">Minimal</div>
-              <div class="tpl-desc">Clean white cards, arrow prefix, no icons</div>
-            </div>
+            <button type="button" class="tpl" data-template="minimal">
+              <span class="tpl-prev" aria-hidden="true"></span>
+              <span class="tpl-name">Minimal</span>
+              <span class="tpl-desc">Clean white cards, arrow prefix, no icons</span>
+            </button>
 
-            <div class="tpl" onclick="setTpl('bold')" id="tpl-bold">
-              <div class="tpl-prev">
-                <div class="pb">★ GITHUB</div>
-                <div class="pb">♫ SOUNDCLOUD</div>
-              </div>
-              <div class="tpl-name">Bold Dark</div>
-              <div class="tpl-desc">Black buttons, uppercase, symbol prefix</div>
-            </div>
+            <button type="button" class="tpl" data-template="bold">
+              <span class="tpl-prev" aria-hidden="true"></span>
+              <span class="tpl-name">Bold Dark</span>
+              <span class="tpl-desc">Black buttons, uppercase, symbol prefix</span>
+            </button>
 
-            <div class="tpl" onclick="setTpl('glass')" id="tpl-glass">
-              <div class="tpl-prev" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:4px;padding:4px">
-                <div class="pg"><i class="fa-brands fa-github"></i> GitHub</div>
-                <div class="pg"><i class="fa-solid fa-music"></i> Music</div>
-              </div>
-              <div class="tpl-name">Glassmorphism</div>
-              <div class="tpl-desc">Frosted glass card, translucent border</div>
-            </div>
+            <button type="button" class="tpl" data-template="glass">
+              <span class="tpl-prev" aria-hidden="true"></span>
+              <span class="tpl-name">Glassmorphism</span>
+              <span class="tpl-desc">Frosted glass card, translucent border</span>
+            </button>
 
-            <div class="tpl" onclick="setTpl('retro')" id="tpl-retro">
-              <div class="tpl-prev">
-                <div class="pr"><i class="fa-solid fa-terminal"></i> GITHUB<span class="cur">_</span></div>
-                <div class="pr"><i class="fa-solid fa-radio"></i> RADIO</div>
-              </div>
-              <div class="tpl-name">Retro Terminal</div>
-              <div class="tpl-desc">Green-on-black CRT, blinking cursor</div>
-            </div>
+            <button type="button" class="tpl" data-template="retro">
+              <span class="tpl-prev" aria-hidden="true"></span>
+              <span class="tpl-name">Retro Terminal</span>
+              <span class="tpl-desc">Green-on-black CRT, blinking cursor</span>
+            </button>
 
-            <div class="tpl" onclick="setTpl('pill')" id="tpl-pill">
-              <div class="tpl-prev">
-                <div class="pp"><i class="fa-brands fa-github"></i> GitHub</div>
-                <div class="pp"><i class="fa-solid fa-briefcase"></i> Portfolio</div>
-              </div>
-              <div class="tpl-name">Pill / Rounded</div>
-              <div class="tpl-desc">Gradient pill buttons, modern app feel</div>
-            </div>
+            <button type="button" class="tpl" data-template="pill">
+              <span class="tpl-prev" aria-hidden="true"></span>
+              <span class="tpl-name">Pill / Rounded</span>
+              <span class="tpl-desc">Gradient pill buttons, modern app feel</span>
+            </button>
 
-            <div class="tpl" onclick="setTpl('editorial')" id="tpl-editorial">
-              <div class="tpl-prev" style="background:#fff;border-radius:4px;padding:4px 6px">
-                <div class="pe">GitHub <span class="ep">→</span></div>
-                <div class="pe">LinkedIn <span class="ep">→</span></div>
-              </div>
-              <div class="tpl-name">Editorial</div>
-              <div class="tpl-desc">Serif italic, underline only, typographic</div>
-            </div>
+            <button type="button" class="tpl" data-template="editorial">
+              <span class="tpl-prev" aria-hidden="true"></span>
+              <span class="tpl-name">Editorial</span>
+              <span class="tpl-desc">Serif italic, underline only, typographic</span>
+            </button>
 
-            <div class="tpl" onclick="setTpl('corporate')" id="tpl-corporate">
-              <div class="tpl-prev" style="background:#f6f8fa;border-radius:4px;padding:4px">
-                <div class="pc"><i class="fa-brands fa-github"></i><span class="pc-lbl">GitHub</span><span class="pc-sub">Code</span></div>
-                <div class="pc"><i class="fa-solid fa-briefcase"></i><span class="pc-lbl">Portfolio</span><span class="pc-sub">Work</span></div>
-              </div>
-              <div class="tpl-name">Corporate</div>
-              <div class="tpl-desc">White card, left-aligned, icon + sublabel</div>
-            </div>
+            <button type="button" class="tpl" data-template="corporate">
+              <span class="tpl-prev" aria-hidden="true"></span>
+              <span class="tpl-name">Corporate</span>
+              <span class="tpl-desc">White card, left-aligned, icon + sublabel</span>
+            </button>
 
           </div>
         </div>
@@ -390,34 +383,34 @@
             <div class="panel-head">
               <i class="fa-solid fa-link" style="font-size:11px;color:var(--text3)"></i>
               <span class="panel-title">Link details</span>
-              <span class="panel-sub">step 2 of 3</span>
             </div>
             <div class="panel-body">
 
               <div class="field">
                 <label for="inp-label">Display label</label>
-                <input type="text" id="inp-label" placeholder="GITHUB" oninput="update()">
+                <input type="text" id="inp-label" placeholder="GITHUB">
               </div>
 
               <div class="field">
                 <label for="inp-url">URL</label>
-                <input type="text" id="inp-url" placeholder="https://github.com/you" oninput="update()">
+                <input type="text" id="inp-url" inputmode="url" aria-describedby="link-url-hint" placeholder="https://github.com/you">
+                <p class="hint" id="link-url-hint">Use a complete HTTP, HTTPS, mailto, or tel URL.</p>
               </div>
 
               <!-- icon: ak, glass, retro, pill, corporate -->
               <div id="icon-section">
                 <div class="field">
-                  <label>Font Awesome / Bootstrap icon class</label>
+                  <label for="inp-icon">Font Awesome / Bootstrap icon class</label>
                   <div class="icon-row">
-                    <input type="text" id="inp-icon" placeholder="fa-brands fa-github" oninput="update()">
+                    <input type="text" id="inp-icon" placeholder="fa-brands fa-github">
                     <div class="icon-prev" id="icon-prev" title="Live icon preview — updates as you type">
                       <i class="fa-brands fa-github"></i>
                     </div>
                   </div>
                   <div class="hint">
-                    <strong>Font Awesome (free tier):</strong> <a href="https://fontawesome.com/search?m=free" target="_blank">fontawesome.com/icons</a> &mdash;
+                    <strong>Font Awesome (free tier):</strong> <a href="https://fontawesome.com/search?m=free" target="_blank" rel="noopener noreferrer">fontawesome.com/icons</a> &mdash;
                     e.g. <code>fa-brands fa-github</code>, <code>fa-solid fa-briefcase</code>, <code>fa-solid fa-music</code><br>
-                    <strong>Bootstrap Icons (all free):</strong> <a href="https://icons.getbootstrap.com/" target="_blank">icons.getbootstrap.com</a> &mdash;
+                    <strong>Bootstrap Icons (all free):</strong> <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener noreferrer">icons.getbootstrap.com</a> &mdash;
                     e.g. <code>bi bi-github</code>, <code>bi bi-briefcase</code>, <code>bi bi-music-note</code>
                   </div>
                 </div>
@@ -427,42 +420,45 @@
               <div id="suffix-section">
                 <div class="field">
                   <label for="inp-suffix">Suffix label <span class="opt">after divider — optional</span></label>
-                  <input type="text" id="inp-suffix" placeholder="CODE_REPOSITORY" oninput="update()">
+                  <input type="text" id="inp-suffix" placeholder="CODE_REPOSITORY">
                   <div class="hint">Appears after the divider in the terminal style — e.g. <code>CODE_REPOSITORY</code>, <code>PERSONAL_BLOG</code>, <code>RADIO_STATION</code>. Watch the preview update live.</div>
                 </div>
                 <div class="field">
                   <label for="inp-divider">Divider symbol <span class="opt">defaults to //</span></label>
-                  <input type="text" id="inp-divider" placeholder="//" value="//" oninput="update()">
+                  <input type="text" id="inp-divider" placeholder="//" value="//">
                   <div class="hint">Separator between label and suffix — e.g. <code>//</code>, <code>|</code>, <code>·</code>, <code>::</code>, <code>→</code></div>
                 </div>
               </div>
 
               <!-- prefix: bold only -->
-              <div id="prefix-section" style="display:none">
+              <div id="prefix-section" hidden>
                 <div class="field">
                   <label for="inp-prefix">Prefix symbol <span class="opt">optional</span></label>
-                  <input type="text" id="inp-prefix" placeholder="★ or ♫" oninput="update()">
+                  <input type="text" id="inp-prefix" placeholder="★ or ♫">
                 </div>
               </div>
 
               <!-- sublabel: corporate only -->
-              <div id="sublabel-section" style="display:none">
+              <div id="sublabel-section" hidden>
                 <div class="field">
                   <label for="inp-sublabel">Sublabel <span class="opt">secondary line — optional</span></label>
-                  <input type="text" id="inp-sublabel" placeholder="e.g. Code Repository" oninput="update()">
+                  <input type="text" id="inp-sublabel" placeholder="e.g. Code Repository">
                   <div class="hint">Shown as smaller secondary text next to the main label — great for adding context like a job title or platform name.</div>
                 </div>
               </div>
 
+              <label class="checkbox-field" for="inp-featured">
+                <input type="checkbox" id="inp-featured"> Full-width link on desktop
+              </label>
               <hr>
 
               <div class="field">
-                <label>Category / section</label>
+                <label for="new-cat">Category / section</label>
                 <div class="hint" style="margin-bottom:8px">Groups links under a section header in your page. Select a category before copying — use the <strong>Full block</strong> tab to include the header in the output.</div>
                 <div class="cat-chips" id="cat-chips"></div>
                 <div class="cat-add">
-                  <input type="text" id="new-cat" placeholder="New category…" onkeydown="if(event.key==='Enter')addCat()">
-                  <button onclick="addCat()">+ Add</button>
+                  <input type="text" id="new-cat" placeholder="New category…">
+                  <button id="add-category" type="button">Add</button>
                 </div>
               </div>
 
@@ -476,7 +472,6 @@
             <div class="panel-head">
               <i class="fa-solid fa-code" style="font-size:11px;color:var(--text3)"></i>
               <span class="panel-title">Output</span>
-              <span class="panel-sub">step 3 of 3</span>
             </div>
             <div class="panel-body">
 
@@ -486,25 +481,24 @@
               </div>
 
               <div class="tabs">
-                <div class="tab active" onclick="setTab('snippet')" id="tab-snippet" title="Just the link element — paste inside an existing category block">Snippet</div>
-                <div class="tab"        onclick="setTab('full')"    id="tab-full"    title="Includes the category-label div above the link — use when starting a new section">Full block</div>
+                <button type="button" class="tab active" data-output-tab="snippet" id="tab-snippet" title="Just the link element — paste inside an existing category block">Snippet</button>
+                <button type="button" class="tab" data-output-tab="full" id="tab-full"    title="Includes a category heading above the link — use when starting a new section">Full block</button>
               </div>
               <div class="code-wrap">
                 <div class="code-block">
-                  <pre id="output-pre"></pre>
+                  <pre id="output-pre" tabindex="0" aria-label="Link HTML output"></pre>
                 </div>
               </div>
 
               <div class="btn-row">
-                <button class="btn btn-primary" onclick="copyOut()">
+                <button class="btn btn-primary" id="copy-link" type="button">
                   <i class="fa-regular fa-copy"></i> Copy
                 </button>
-                <button class="btn btn-ghost" onclick="saveHist()">
-                  <i class="fa-regular fa-bookmark"></i> Save
+                <button class="btn btn-ghost" id="save-link" type="button">
+                  <i class="fa-regular fa-bookmark" aria-hidden="true"></i> <span id="save-link-label">Save link</span>
                 </button>
-                <span class="copy-ok" id="copy-ok">
-                  <i class="fa-solid fa-check"></i> Copied
-                </span>
+                <button class="btn btn-ghost" id="new-link" type="button" hidden>New link</button>
+                <p class="feedback" id="link-feedback" role="status"></p>
               </div>
 
             </div>
@@ -514,8 +508,8 @@
           <div class="panel">
             <div class="panel-head">
               <i class="fa-solid fa-clock-rotate-left" style="font-size:11px;color:var(--text3)"></i>
-              <span class="panel-title">History</span>
-              <span class="panel-sub" title="History is cleared when you close or refresh this page">session only</span>
+              <span class="panel-title">Saved links</span>
+              <span class="panel-sub" id="saved-count"></span>
             </div>
             <div class="panel-body">
               <div class="hist-list" id="hist-list">
@@ -529,23 +523,25 @@
 
     </div><!-- /.wrap -->
   </div><!-- #page-links -->
+  </main>
 
 
   <!-- ── FOOTER ── -->
   <div class="footer">
     <span class="footer-brand">generator/index.html</span>
     <span>
-      <a href="https://github.com/KDN-Cloud/linktree" target="_blank">KDN-Cloud/linktree</a>
+      <a href="https://github.com/KDN-Cloud/linktree" target="_blank" rel="noopener noreferrer">KDN-Cloud/linktree</a>
       &middot; forked from
-      <a href="https://github.com/johnggli/linktree" target="_blank">johnggli/linktree</a>
-      &middot; local tool — not deployed
+      <a href="https://github.com/johnggli/linktree" target="_blank" rel="noopener noreferrer">johnggli/linktree</a>
+      &middot; Drafts are stored in this browser
     </span>
   </div>
 
-  <!-- Templates must load before app so buildSnippet/buildPreview are defined -->
-  <script src="assets/templates.js"></script>
-  <script src="assets/seo.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/common.js?v=2"></script>
+  <script src="assets/templates.js?v=2"></script>
+  <script src="assets/seo.js?v=2"></script>
+  <script src="assets/page.js?v=2"></script>
+  <script src="assets/app.js?v=2"></script>
 
 </body>
 </html>

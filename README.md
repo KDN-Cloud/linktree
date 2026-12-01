@@ -16,10 +16,11 @@ Forked from [johnggli/linktree](https://github.com/johnggli/linktree).
 |---|---|
 | `index.html` | The links page — profile, categories, and all link entries |
 | `style.css` | All styling including the animated starfield background |
-| `generator/index.html` | Local link generator tool — open in any browser, no server needed |
+| `generator/index.html` | Link and page generator, available on GitHub Pages or as a local file |
 | `generator/assets/style.css` | Generator UI styles and themes |
 | `generator/assets/templates.js` | Template build and preview logic |
-| `generator/assets/app.js` | App state, UI, categories, history, copy |
+| `generator/assets/app.js` | Generator UI, saved links, and browser draft storage |
+| `generator/assets/page.js` | Styles and HTML for the standalone page export |
 | `generator/assets/screenshots/` | Generator UI screenshots |
 | `CNAME` | Custom domain for GitHub Pages (`linktree.aklein.pro`) |
 
@@ -33,16 +34,14 @@ When someone shares your links page in Slack, Discord, iMessage, or on social me
 
 ## Using the generator
 
-`generator/index.html` is a local tool for building link snippets without hand-editing HTML. Open it directly in your browser — no server required.
+Use the [hosted generator](https://linktree.aklein.pro/generator/) or open `generator/index.html` directly in your browser. Drafts are stored in the browser when storage is available.
 
 **Page Setup & SEO tab** — generates three ready-to-paste outputs:
-- **Meta tags** — full `<head>` block covering primary SEO, Open Graph, and Twitter Card
+- **Meta tags** — primary SEO, Open Graph, and X Card tags. Set a separate public social preview image URL for a wide share card.
 - **JSON-LD schema** — structured data with `ProfilePage` and `Person` schema including `sameAs`, location, and `worksFor`
 - **Profile block** — the `<header>` HTML for your page including profile image, username, optional quote/tagline, and optional footer hashtag
 
-**Export index.html** — once you've filled in your details and saved your links to history, hit the **Export index.html** button in the topbar. It assembles a complete, ready-to-deploy `index.html` — head tags, JSON-LD schema, profile header, all your links grouped by category, and footer hashtag — and downloads it directly. No copy/paste required.
-
-> **Note:** only links saved to the history panel are included in the export. Build each link, hit Save, then export when you're done.
+**Export index.html** — save the links you want to include, then download the page from the top bar. The file contains the responsive layout, section shortcuts, a starfield that respects Reduce Motion, and the styles for all eight link templates. It can be opened directly or uploaded to a static host. Profile photos and icon fonts use their configured external URLs.
 
 ![SEO tab](generator/assets/screenshots/seo-tab.png)
 
@@ -62,13 +61,15 @@ When someone shares your links page in Slack, Discord, iMessage, or on social me
 
 **Four UI themes:** Light, GitHub Dark, Navy, Dark Purple — switchable from the topbar.
 
-Fill in your label, URL, icon class, and category, then copy the generated snippet and paste it into `index.html`. Use the history panel to save links mid-session (session only — clears on refresh).
+Enter a label, URL, and category. Use **Copy** for an HTML snippet, or save the link to include it in the export. Select a saved link to update it, use the arrows to reorder it, or choose **New link** to add another. Web, email (`mailto:`), and phone (`tel:`) destinations are supported. Use the page export to include the styles for non-terminal templates.
 
 **Icon sources (both free):**
 - Font Awesome free tier: [fontawesome.com/search?m=free](https://fontawesome.com/search?m=free) — e.g. `fa-brands fa-github`, `fa-solid fa-music`
 - Bootstrap Icons (all free): [icons.getbootstrap.com](https://icons.getbootstrap.com) — e.g. `bi bi-github`, `bi bi-music-note`
 
 ---
+
+Run the generator regression tests with `node --test generator/tests/render.test.cjs`.
 
 ## Deploying your own
 
@@ -111,7 +112,7 @@ The `//` is a hardcoded visual divider built into the template style. What comes
 
 **Adding a category label:**
 
-The generator handles this automatically. Select or create a category in the Link Generator tab, switch to the **Full block** output tab, and the `<div class="category-label">` header is included in the copied snippet. Examples from my setup: `The Command Center` for professional and infrastructure links, `The Sound Booth` for music and creative, `Active Uplinks` for communication channels.
+The generator handles this automatically. Select or create a category in the Link Generator tab, switch to the **Full block** output tab, and the `<h2 class="category-label">` heading is included in the copied snippet. Examples from my setup: `The Command Center` for professional and infrastructure links, `The Sound Booth` for music and creative, `Active Uplinks` for communication channels.
 
 To add one manually:
 ```html
