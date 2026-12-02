@@ -606,6 +606,7 @@ body {
     }
 
     .link-container > .main-hq,
+    .link-container > .section-lead,
     .link-container > #hashtag {
         grid-column: 1 / -1;
     }
@@ -619,14 +620,14 @@ body {
         margin-inline-start: 0;
     }
 
-    .link-container > .link:not(.main-hq) .link-detail {
+    .link-container > .link:not(.main-hq, .section-lead) .link-detail {
         display: block;
         margin-top: 2px;
         color: #c4d2df;
         font-size: 0.75rem;
     }
 
-    .link-container > .link:not(.main-hq) .link-detail .divider {
+    .link-container > .link:not(.main-hq, .section-lead) .link-detail .divider {
         margin-inline-start: 0;
     }
 }
